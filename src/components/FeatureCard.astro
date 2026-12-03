@@ -1,0 +1,17 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props { icon: IconName; title: string }
+const { icon, title } = Astro.props;
+---
+<article class="card">
+  <span class="icon"><Icon name={icon} /></span>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</article>
+
+<style>
+  .card { background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 26px; }
+  .icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius-control); background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; }
+  h3 { margin-bottom: 8px; }
+  p { color: var(--ink-2); font-size: 0.975rem; margin: 0; }
+</style>

@@ -1,0 +1,29 @@
+---
+import { nav, site } from '../data/site';
+import Container from './Container.astro';
+const year = new Date().getFullYear();
+---
+<footer>
+  <Container class="inner">
+    <div class="about">
+      <a href="/" class="brand"><img src="/favicon.svg" alt="" width="28" height="28" />{site.name}</a>
+      <p>{site.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </Container>
+  <Container class="legal">{`© ${year} ${site.name}.`} All rights reserved. Apple and iPhone are trademarks of Apple Inc.</Container>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--hairline); padding-block: 48px 32px; font-size: 0.95rem; color: var(--ink-2); }
+  footer :global(.inner) { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+  .about { max-width: 340px; }
+  .about p { margin: 10px 0 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: flex-start; }
+  nav a { color: var(--ink-2); text-decoration: none; padding-block: 8px; }
+  nav a:hover { color: var(--ink); }
+  footer :global(.legal) { margin-top: 32px; font-size: 0.8125rem; }
+</style>

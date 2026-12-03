@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Container from './Container.astro';
+import stairs from '../assets/poses/couple-seated-stairs-22.jpg';
+import armchair from '../assets/poses/solo-seated-portrait-11.jpg';
+import picnic from '../assets/poses/solo-lying-picnic-26.jpg';
+import harbor from '../assets/poses/solo-leaning-harbor-wall-01.jpg';
+import cheer from '../assets/poses/three-standing-celebration-09.jpg';
+import walk from '../assets/poses/couple-walking-travel-16.jpg';
+import mountain from '../assets/poses/four-leaning-mountain-20.jpg';
+import promenade from '../assets/poses/solo-walking-promenade-17.jpg';
+
+// Titles match the app's English pose names.
+const poses: { src: ImageMetadata; title: string; group: string; alt: string }[] = [
+  { src: harbor, title: 'Harbor wall lean', group: 'Solo', alt: 'A woman leaning on a stone harbor wall with ankles crossed' },
+  { src: stairs, title: 'Couple stone stair sit', group: 'Couple', alt: 'A couple sitting close together on stone stairs' },
+  { src: cheer, title: 'Friends victory cheer', group: 'Group of 3', alt: 'Three friends raising their fists in celebration' },
+  { src: armchair, title: 'Armchair chin rest sit', group: 'Solo', alt: 'A woman sitting in an armchair with her chin resting on her hand' },
+  { src: walk, title: 'Couple travel mid-stride', group: 'Couple', alt: 'A couple walking side by side along a flowered street' },
+  { src: mountain, title: 'Friends mountain wall lean', group: 'Group of 4', alt: 'Four friends leaning on a wall with mountains behind them' },
+  { src: promenade, title: 'Promenade bag-strap walk', group: 'Solo', alt: 'A woman walking along a waterfront holding her bag strap' },
+  { src: picnic, title: 'Picnic blanket propped lie', group: 'Solo', alt: 'A woman reclining on a picnic blanket, propped on one elbow' },
+];
+---
+<section class="section" id="poses">
+  <Container>
+    <div class="section-head">
+      <p class="eyebrow">The catalog</p>
+      <h2>Ideas for one person or a whole group.</h2>
+      <p>A few of the 36 built-in pose references. These images are AI-generated and do not show real people.</p>
+    </div>
+    <ul>
+      {poses.map((p) => (
+        <li>
+          <figure>
+            <Image src={p.src} alt={p.alt} widths={[240, 400, 560]} sizes="(max-width: 760px) 46vw, 268px" />
+            <figcaption><strong>{p.title}</strong><span>{p.group}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; list-style: none; margin: 0; padding: 0; }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--stone); }
+  figcaption { display: flex; flex-direction: column; margin-top: 10px; line-height: 1.4; }
+  strong { font-size: 0.95rem; font-weight: 600; }
+  span { color: var(--ink-2); font-size: 0.85rem; }
+  @media (max-width: 760px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+</style>

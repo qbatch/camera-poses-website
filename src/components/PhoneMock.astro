@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import studio from '../assets/poses/solo-standing-studio-01.jpg';
+import promenade from '../assets/poses/solo-walking-promenade-17.jpg';
+import harbor from '../assets/poses/solo-leaning-harbor-wall-01.jpg';
+import bench from '../assets/poses/solo-seated-park-bench-01.jpg';
+import couple from '../assets/poses/couple-walking-travel-16.jpg';
+interface Props { screen: 'camera' | 'discover' | 'review'; label: string }
+const { screen, label } = Astro.props;
+// Pose names and UI labels are taken from the app's English strings.
+const tiles = [
+  { src: studio, name: 'Studio casual stand' },
+  { src: promenade, name: 'Promenade bag-strap walk' },
+  { src: harbor, name: 'Harbor wall lean' },
+  { src: bench, name: 'Park bench sit' },
+] as const;
+---
+<div class="phone" role="img" aria-label={label}>
+  <div class:list={['screen', screen]} aria-hidden="true">
+    <div class="island"></div>
+    {screen === 'camera' && (
+      <>
+        <div class="finder">
+          <i class="v a"></i><i class="v b"></i><i class="h a"></i><i class="h b"></i>
+          <span class="pill">Level</span>
+          <Image src={harbor} alt="" width={480} class="ghost" loading="eager" />
+        </div>
+        <div class="slider"><span>Opacity</span><b><em></em></b></div>
+        <div class="controls"><span class="chip">3s</span><span class="shutter"></span><span class="chip">Tools</span></div>
+      </>
+    )}
+    {screen === 'discover' && (
+      <>
+        <div class="title">Discover</div>
+        <div class="search">Search poses</div>
+        <div class="chips"><span class="on">Solo</span><span>Couple</span><span>Group</span></div>
+        <div class="tiles">
+          {tiles.map((t) => (<div><Image src={t.src} alt="" width={240} /><small>{t.name}</small></div>))}
+        </div>
+      </>
+    )}
+    {screen === 'review' && (
+      <>
+        <div class="title">Review shot</div>
+        <Image src={couple} alt="" width={480} class="shot" />
+        <div class="chips"><span>Original</span><span class="on">Warm</span><span>Soft</span><span>Vivid</span></div>
+        <div class="primary">Save to Photos</div>
+        <div class="row"><span>Retake</span><span>Share</span></div>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .phone { text-align: left; width: 100%; max-width: 280px; aspect-ratio: 9 / 18.6; container-type: inline-size; padding: 9px; border-radius: 46px; background: #0f0e0c; border: 1px solid rgb(255 255 255 / 0.18); box-shadow: 0 40px 70px -30px rgb(28 26 23 / 0.45); }
+  /* Everything inside scales with the phone's width (cqw). */
+  .screen { height: 100%; border-radius: 38px; overflow: hidden; display: flex; flex-direction: column; gap: 3.2cqw; padding: 13cqw 4.5cqw 5cqw; position: relative; background: #f7f4ef; color: #1c1a17; font-size: 4.4cqw; line-height: 1.3; font-weight: 500; }
+  .camera { background: #12110f; color: #f5f0e8; }
+  .island { position: absolute; top: 3cqw; left: 50%; translate: -50%; width: 28cqw; height: 7cqw; border-radius: 99px; background: #0f0e0c; }
+  .finder { flex: 1; position: relative; border-radius: 4cqw; overflow: hidden; background: linear-gradient(165deg, #6d655a, #3a342d 55%, #211e1a); }
+  .finder i { position: absolute; background: rgb(255 255 255 / 0.22); }
+  .v { top: 0; bottom: 0; width: 1px; } .v.a { left: 33.33%; } .v.b { left: 66.66%; }
+  .h { left: 0; right: 0; height: 1px; } .h.a { top: 33.33%; } .h.b { top: 66.66%; }
+  .pill { position: absolute; top: 3cqw; left: 50%; translate: -50%; padding: 0.6cqw 3cqw; border-radius: 99px; background: rgb(0 0 0 / 0.45); color: #f2b847; font-size: 3.6cqw; }
+  .finder :global(.ghost) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; }
+  .finder i, .pill { z-index: 1; }
+  .slider { display: flex; align-items: center; gap: 3cqw; font-size: 3.6cqw; }
+  .slider b { flex: 1; height: 1cqw; border-radius: 9px; background: #4a453e; }
+  .slider em { display: block; width: 55%; height: 100%; border-radius: 9px; background: #f2b847; }
+  .controls { display: flex; justify-content: space-between; align-items: center; }
+  .chip { min-width: 15cqw; text-align: center; font-size: 3.8cqw; padding: 1.6cqw 2cqw; border-radius: 99px; background: #2a2723; }
+  .shutter { width: 17cqw; aspect-ratio: 1; border-radius: 50%; background: #f5f0e8; border: 1.4cqw solid #12110f; outline: 0.9cqw solid #f5f0e8; }
+  .title { font-size: 8cqw; font-weight: 700; letter-spacing: -0.02em; }
+  .search { padding: 2.6cqw 3.6cqw; border-radius: 3.5cqw; background: #ede8de; color: #625b51; }
+  .chips { display: flex; gap: 2cqw; }
+  .chips span { padding: 1.4cqw 3.2cqw; border-radius: 99px; background: #ede8de; font-size: 3.8cqw; }
+  .chips .on { background: #f1e3cb; box-shadow: inset 0 0 0 0.6cqw #b87314; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .tiles :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 3.9; object-fit: cover; border-radius: 4cqw; background: #ede8de; }
+  .tiles small { display: block; font-size: 3.4cqw; margin-top: 1.2cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tiles > div { min-width: 0; }
+  .screen :global(.shot) { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 4cqw; }
+  .primary { text-align: center; padding: 3.2cqw; border-radius: 3.8cqw; background: #8f5a0c; color: #fffcf7; font-weight: 600; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; text-align: center; }
+  .row span { padding: 2.6cqw; border-radius: 3.8cqw; background: #ede8de; }
+</style>

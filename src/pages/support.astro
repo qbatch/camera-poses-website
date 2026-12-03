@@ -1,0 +1,110 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Container from '../components/Container.astro';
+import FAQ from '../components/FAQ.astro';
+import { site } from '../data/site';
+
+const basics = [
+  { q: 'Do I need an account?', a: 'No. There is no sign-up or sign-in anywhere in the app.' },
+  { q: 'Which devices are supported?', a: 'iPhone with iOS 17 or later, in portrait orientation. There is no iPad-specific or Android version.' },
+  { q: 'Where are my photos saved?', a: 'Nothing is saved to your library until you choose to. On the review screen, use Save to Photos, Save to Files or Share. A shot you neither save nor share is not kept for next time.' },
+  { q: 'Can the app see my whole photo library?', a: 'No. Saving uses add-only access. When you import a reference, the system picker hands the app only the photo you select.' },
+  { q: 'Are my photos uploaded anywhere?', a: 'No. The app does not upload photos, reference images or face data.' },
+];
+
+const using = [
+  { q: 'How do I use my own photo as a reference?', a: 'On Discover, tap “Use my photo”, then choose from Photos or Files. You can also share an image to the app from another app’s share sheet. Pick a JPEG, PNG or HEIC image that clearly shows a person posing.' },
+  { q: 'How do I find a pose for my group?', a: 'Open Discover and use the filters: group size, position, occasion, style and adaptations. You can also search by word.' },
+  { q: 'I don’t see any coaching tips.', a: 'Tips are off by default. Open Camera tools in the guided camera and choose to show them. Spoken tips are also something you turn on there.' },
+  { q: 'How does auto capture work?', a: 'Turn on “Auto capture when pose holds”, step fully into the frame, match the pose and hold still. A short countdown starts, and you can cancel it.' },
+  { q: 'Is the screen light a flash?', a: 'No. It raises your screen brightness to help front-camera shots. It is not a hardware ring light.' },
+  { q: 'How do I organize poses?', a: 'Mark poses as favorites, or add them to boards. The My boards tab holds your boards, favorites and shoot plans.' },
+  { q: 'What do shoot plans do?', a: 'They are a shot list for a session, with optional occasion, place, outfit, client name and notes. If you schedule a date, the app can set reminders and add an event to your system Calendar.' },
+  { q: 'How do I remove data the app has stored?', a: 'In Settings, under “Your data”, you can delete all boards, clear recent poses or clear imported references. Shoot plans are deleted from the shoot plan itself. Your Photos library is never changed by these actions.' },
+];
+
+const fixes = [
+  { title: 'The camera won’t start or shows “Camera access is off”', steps: ['Open the iPhone Settings app and find Posenote.', 'Turn on Camera, then return to the app.', 'If it says the camera is restricted, check Screen Time or device management settings.', 'If access is on and it still fails, close other apps using the camera and tap Try again.'] },
+  { title: 'A photo won’t save', steps: ['For “Can’t save to Photos”, allow the app to add photos in iPhone Settings.', 'For “Not enough storage”, free up space and try again.', 'Or pick another destination, such as Save to Files. Stay on the review screen until the photo is saved.'] },
+  { title: 'An imported reference is rejected', steps: ['Use a JPEG, PNG or HEIC image.', 'Choose a photo where a person is clearly visible.', 'If the image is reported as too large, export a smaller copy and try that.'] },
+  { title: 'The overlay is hidden, faint or in the wrong place', steps: ['Open Overlay controls and check that “Show overlay” is on.', 'Raise the opacity.', 'Tap “Reset overlay” to restore position and size.', 'Set a default opacity under Settings, Camera defaults.'] },
+  { title: 'Extras are paused or the camera feels slow', steps: ['The app pauses extras to keep the camera responsive when the phone is under pressure.', 'Let the phone cool down and close other demanding apps.'] },
+  { title: 'Poses won’t load', steps: ['Tap Try again.', 'If it keeps happening, reinstalling the app may help. Note that deleting the app also removes your boards, favorites, shoot plans and imported references.'] },
+];
+---
+<MainLayout title={`Support – ${site.name}`} description={`Help for ${site.name}: getting started, frequently asked questions and troubleshooting for camera, saving, import and overlay problems.`}>
+  <PageHeader eyebrow="Support" title="How can we help?" narrow>
+    <p>Answers, step-by-step guidance and fixes for common problems.</p>
+  </PageHeader>
+
+  <Container narrow>
+    <nav class="jump" aria-label="On this page">
+      <a href="#getting-started">Getting started</a>
+      <a href="#faq">FAQ</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#tips">Tips</a>
+      <a href="#in-app">Help in the app</a>
+    </nav>
+
+    <section id="getting-started">
+      <h2>Getting started</h2>
+      <ol>
+        <li>On the welcome screen, tap <strong>Start taking photos</strong> or <strong>Explore poses</strong>.</li>
+        <li>Open a pose to read its steps and the tips for the subject and the photographer.</li>
+        <li>Tap <strong>Use with camera</strong> and allow camera access when asked.</li>
+        <li>Adjust the overlay, line up your subject and tap the shutter.</li>
+        <li>On the review screen, edit if you like, then save or share.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <h3>The basics</h3>
+      <FAQ items={basics} />
+      <h3>Using the app</h3>
+      <FAQ items={using} />
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      {fixes.map((f) => (
+        <article>
+          <h3>{f.title}</h3>
+          <ul>{f.steps.map((s) => <li>{s}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+
+    <section id="tips">
+      <h2>Tips for better shots</h2>
+      <ul>
+        <li>Turn on the grid and level to keep horizons straight and subjects placed deliberately.</li>
+        <li>Lower the overlay opacity once your subject is roughly in position, so you can watch their expression.</li>
+        <li>Use the self-timer or auto capture when you are in the picture yourself.</li>
+        <li>Try a burst when there is movement. All originals are kept until you retake, and you choose which to save.</li>
+        <li>Find soft light for faces before you shoot.</li>
+      </ul>
+    </section>
+
+    <section id="in-app">
+      <h2>Help inside the app</h2>
+      <p>Each pose has its own steps and cues. In the camera, you can turn on coaching tips and composition tips. When something goes wrong, the on-screen message explains what happened and what to try. <strong>Settings → Privacy</strong> summarizes how your photos are handled.</p>
+      <p class="note">This page does not offer a contact form or support inbox. For data questions, see the <a href="/privacy-policy">Privacy Policy</a>.</p>
+    </section>
+  </Container>
+</MainLayout>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 32px; }
+  .jump a { padding: 8px 14px; border-radius: 99px; background: var(--raised); border: 1px solid var(--hairline); color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  section { padding-top: 56px; }
+  section:last-child { padding-bottom: 80px; }
+  h2 { font-size: 1.75rem; }
+  h3 { margin-top: 28px; }
+  li { margin-bottom: 8px; }
+  article { border-bottom: 1px solid var(--hairline); }
+  article h3 { margin-top: 24px; }
+  article ul { color: var(--ink-2); }
+  .note { color: var(--ink-2); font-size: 0.95rem; padding: 16px 20px; border-radius: var(--radius-control); background: var(--stone); }
+</style>

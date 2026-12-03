@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+import Container from './Container.astro';
+import PhoneMock from './PhoneMock.astro';
+---
+<section class="hero">
+  <Container class="grid">
+    <div>
+      <p class="eyebrow">{site.platform}</p>
+      <h1>Know how to pose before you press the shutter.</h1>
+      <p class="lead">Pick a pose, line it up with a see-through reference on your live camera, and shoot. {site.name} works without an account, and your photos stay on your device.</p>
+      <div class="actions">
+        {site.appStoreUrl
+          ? <Button href={site.appStoreUrl}>Download on the App Store</Button>
+          : <Button href="#how-it-works">See how it works</Button>}
+        <Button href="#features" variant="secondary">Explore features</Button>
+      </div>
+      <ul>
+        <li>No account</li>
+        <li>No ads or tracking</li>
+        <li>36 built-in poses</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="back"><PhoneMock screen="discover" label="Illustration of the Discover screen with a search field, group filters and pose tiles" /></div>
+      <div class="front"><PhoneMock screen="camera" label="Illustration of the guided camera with a see-through pose overlay, grid, opacity slider and shutter button" /></div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero { padding-block: clamp(48px, 8vw, 104px); background: radial-gradient(60% 70% at 80% 30%, var(--accent-soft), transparent 70%); overflow: hidden; }
+  .hero :global(.grid) { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .lead { color: var(--ink-2); font-size: 1.2rem; max-width: 48ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: 0.925rem; }
+  li::before { content: '✓'; color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .visual { display: flex; justify-content: center; align-items: center; }
+  .back, .front { width: min(54%, 270px); }
+  .back { margin-right: -9%; transform: rotate(-5deg) scale(0.9); }
+  .front { position: relative; z-index: 1; transform: rotate(2deg); }
+  @media (max-width: 900px) {
+    .hero :global(.grid) { grid-template-columns: 1fr; }
+    .visual { max-width: 460px; width: 100%; margin-inline: auto; }
+  }
+  @media (max-width: 560px) {
+    .actions :global(.btn) { width: 100%; }
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Container from '../components/Container.astro';
+import { site } from '../data/site';
+
+// Update this date whenever the text changes.
+const updated = { iso: '2026-12-03', text: 'December 3, 2026' };
+
+const sections = [
+  ['introduction', 'Introduction'],
+  ['information-we-collect', 'Information we collect'],
+  ['how-we-use', 'How information is used'],
+  ['storage-security', 'Data storage and security'],
+  ['cookies', 'Cookies and tracking'],
+  ['third-parties', 'Third-party services'],
+  ['sharing', 'Data sharing'],
+  ['retention', 'Data retention'],
+  ['rights', 'Your choices and rights'],
+  ['children', 'Children’s privacy'],
+  ['international', 'International data transfers'],
+  ['changes', 'Changes to this policy'],
+];
+---
+<MainLayout title={`Privacy Policy – ${site.name}`} description={`How the ${site.name} iPhone app and website handle photos, camera access, on-device data and permissions.`}>
+  <PageHeader eyebrow="Legal" title="Privacy Policy">
+    <p>Last updated: <time datetime={updated.iso}>{updated.text}</time></p>
+  </PageHeader>
+
+  <Container class="layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">Contents</h2>
+      <ol>{sections.map(([id, title]) => <li><a href={`#${id}`}>{title}</a></li>)}</ol>
+    </nav>
+
+    <article>
+      <p class="draft"><strong>Draft pending review.</strong> Items in [square brackets] still need to be completed, and this policy must be reviewed by the app owner and qualified legal counsel before publication.</p>
+
+      <section id="introduction">
+        <h2>Introduction</h2>
+        <p>This policy describes how the {site.name} app for iPhone (including its “Import Reference” share extension) and this website handle information. The app is provided by Qbatch.</p>
+        <p>In short: the app has no account, does not upload your photos, contains no third-party software development kits, and does not track you.</p>
+      </section>
+
+      <section id="information-we-collect">
+        <h2>Information we collect</h2>
+        <p>The app does not send us any personal information. The information below is processed or stored <strong>on your device</strong>.</p>
+        <h3>Information you provide</h3>
+        <ul>
+          <li><strong>Photos you take.</strong> Held temporarily for review and saved or shared only when you choose to.</li>
+          <li><strong>Reference images you import.</strong> A copy of each image you pick or share to the app. Metadata such as location and camera details is not carried into that copy.</li>
+          <li><strong>Organization data.</strong> Favorites, boards and recently used poses.</li>
+          <li><strong>Shoot plans.</strong> Plan titles, dates and any details you type, which may include a place, outfit, client name and notes. If you enter information about other people, you are responsible for having permission to do so.</li>
+          <li><strong>Preferences.</strong> Settings such as appearance, grid, level, timer and overlay opacity.</li>
+        </ul>
+        <h3>Information processed automatically on your device</h3>
+        <ul>
+          <li><strong>Camera frames.</strong> Used for the live preview. Features such as person detection, pose matching, auto capture, best-shot suggestion and composition tips analyze images on the device.</li>
+          <li><strong>Motion sensors.</strong> Used to show the horizon level.</li>
+        </ul>
+        <p>The app does not request access to your location, microphone or contacts, and it does not read your photo library.</p>
+        <h3>Device permissions</h3>
+        <ul>
+          <li><strong>Camera:</strong> to take guided photos.</li>
+          <li><strong>Photos (add only):</strong> to save photos you choose to save.</li>
+          <li><strong>Calendar (full access):</strong> requested only for scheduling shoot plans. The app uses it to create and manage its own shoot events, containing the title, time and place. Client names and notes are not written to the event’s notes.</li>
+          <li><strong>Notifications:</strong> for shoot reminders, scheduled locally on your device.</li>
+        </ul>
+        <p>Apple may require full calendar access for this feature even though the app only manages the events it creates. You can decline or withdraw any permission in iPhone Settings.</p>
+        <h3>Analytics and diagnostics</h3>
+        <p>The current version of the app does not record usage analytics and does not send diagnostic reports to us. [Confirm whether you receive crash or usage data from Apple’s App Store tools for users who opted in to sharing it with developers.]</p>
+        <h3>This website</h3>
+        <p>This website is static. It has no forms, accounts or analytics scripts. The hosting provider may keep standard server logs, such as IP address, browser type and requested pages. Hosting provider: [Hosting Provider]. Log retention: [Log Retention Period].</p>
+      </section>
+
+      <section id="how-we-use">
+        <h2>How information is used</h2>
+        <p>Information on your device is used only to run the features you ask for: showing poses and overlays, guiding and capturing photos, editing and saving them, organizing boards and shoot plans, and remembering your settings. It is not used for advertising or profiling.</p>
+      </section>
+
+      <section id="storage-security">
+        <h2>Data storage and security</h2>
+        <p>App data is stored in the app’s private storage on your iPhone, protected by the iOS app sandbox and your device’s security settings. Temporary files used during import, capture and export are cleared by the app.</p>
+        <p>Depending on your device settings, app data may be included in your iCloud or computer backups. Calendar events may sync through the calendar account you use. Those copies are governed by the providers of those services.</p>
+        <p>No method of storage is completely secure. Keep your device updated and protected with a passcode.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>Cookies and tracking technologies</h2>
+        <p>Neither the app nor this website uses advertising identifiers or tracking technologies. This website sets no cookies of its own. [Confirm that your hosting provider does not add cookies.]</p>
+      </section>
+
+      <section id="third-parties">
+        <h2>Third-party services</h2>
+        <p>The app includes no third-party SDKs, advertising networks or analytics services. It relies on Apple system features such as the camera, Photos, Files, Calendar, notifications and the share sheet. Apple’s handling of information, including App Store downloads, is described in <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple’s Privacy Policy</a>.</p>
+        <p>The current version of the app does not offer purchases. If that changes, this policy will be updated.</p>
+      </section>
+
+      <section id="sharing">
+        <h2>Data sharing</h2>
+        <p>We do not sell your information, and the app does not send it to us. Information leaves the app when you direct it to, for example by sharing a photo, saving it to Files or Photos, or adding a shoot date to Calendar. The destination you choose then handles it under its own terms.</p>
+      </section>
+
+      <section id="retention">
+        <h2>Data retention</h2>
+        <p>Data stored by the app stays on your device until you delete it or delete the app. Photos saved to Photos or Files and events added to Calendar are outside the app and remain until you remove them there. Copies in device backups follow your backup settings.</p>
+        <p>Retention for any information you send to us outside the app: [Data Retention Period].</p>
+      </section>
+
+      <section id="rights">
+        <h2>Your choices and rights</h2>
+        <ul>
+          <li>Delete boards, recent poses and imported references in the app’s Settings.</li>
+          <li>Delete shoot plans from the shoot plan itself, and remove favorites individually.</li>
+          <li>Change permissions in iPhone Settings.</li>
+          <li>Delete the app to remove the data it stores on the device.</li>
+        </ul>
+        <p>Depending on where you live, you may have rights to access, correct, delete or object to the processing of personal information. Because app data stays on your device, you control it directly. For requests about information we hold, contact [Contact Email].</p>
+      </section>
+
+      <section id="children">
+        <h2>Children’s privacy</h2>
+        <p>The app does not ask for anyone’s age and does not send us personal information. [State the intended audience, minimum age and any requirements that apply in your markets.]</p>
+      </section>
+
+      <section id="international">
+        <h2>International data transfers</h2>
+        <p>The app does not transfer your information to our servers. Any transfer involving website hosting or your correspondence with us: [Describe locations and safeguards].</p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy when the app or legal requirements change. The new version will be posted on this page with a revised “Last updated” date.</p>
+      </section>
+    </article>
+  </Container>
+</MainLayout>
+
+<style>
+  :global(.container.layout) { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 96px; align-items: start; }
+  .toc { position: sticky; top: 92px; font-size: 0.9rem; max-height: calc(100vh - 116px); overflow-y: auto; }
+  .toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .toc ol { margin: 0; padding-left: 2.1em; color: var(--ink-2); }
+  .toc a { display: inline-block; padding-block: 4px; color: var(--ink-2); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  article { max-width: 68ch; }
+  article section { padding-top: 40px; }
+  article h2 { font-size: 1.55rem; }
+  article h3 { margin-top: 24px; }
+  li { margin-bottom: 8px; }
+  .draft { padding: 16px 20px; border-radius: var(--radius-control); background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.95rem; }
+  @media (max-width: 820px) {
+    :global(.container.layout) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { position: static; max-height: none; padding: 20px; background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--radius); margin-bottom: 32px; }
+  }
+</style>

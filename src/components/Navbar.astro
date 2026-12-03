@@ -1,0 +1,65 @@
+---
+import { nav, site } from '../data/site';
+import Button from './Button.astro';
+import Container from './Container.astro';
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1').replace(/\.html$/, '');
+const cta = site.appStoreUrl
+  ? { href: site.appStoreUrl, label: 'Download' }
+  : { href: '/#features', label: 'Explore the app' };
+---
+<header>
+  <Container class="bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="30" height="30" />
+      <span>{site.name}</span>
+    </a>
+    <nav class="desktop" aria-label="Main">
+      {nav.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>)}
+      <Button href={cta.href}>{cta.label}</Button>
+    </nav>
+    <details class="mobile">
+      <summary aria-label="Menu"><span></span><span></span></summary>
+      <nav aria-label="Main">
+        {nav.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>)}
+        <Button href={cta.href}>{cta.label}</Button>
+      </nav>
+    </details>
+  </Container>
+</header>
+
+<script>
+  // Progressive enhancement: the menu works without this; it only adds auto-close.
+  const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
+  const close = () => menu?.removeAttribute('open');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      close();
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) close();
+  });
+</script>
+
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--hairline); }
+  header :global(.bar) { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; font-size: 1.15rem; text-decoration: none; }
+  .desktop { display: flex; align-items: center; gap: 28px; }
+  nav a:not([class*='btn']) { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+  nav a:not([class*='btn']):hover, nav a[aria-current='page'] { color: var(--ink); }
+  .desktop :global(.btn) { min-height: 40px; padding: 0 16px; font-size: 0.925rem; }
+  .mobile { display: none; }
+  summary { list-style: none; width: 44px; height: 44px; display: grid; place-content: center; gap: 6px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.2s ease; }
+  [open] summary span:first-child { transform: translateY(4px) rotate(45deg); }
+  [open] summary span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .mobile nav { position: absolute; left: 0; right: 0; top: 68px; display: flex; flex-direction: column; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--hairline); box-shadow: var(--shadow); }
+  .mobile nav a:not([class*='btn']) { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--hairline); }
+  .mobile nav a[aria-current='page'] { color: var(--accent); }
+  .mobile nav :global(.btn) { margin-top: 16px; }
+  @media (max-width: 760px) { .desktop { display: none; } .mobile { display: block; } }
+</style>
