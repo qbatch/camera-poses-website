@@ -18,7 +18,7 @@ SITE_URL=https://your-domain npm run build
 ## Before publishing
 
 - Fill every `[bracketed]` placeholder in `src/pages/privacy-policy.astro`, remove the draft notice, and get legal review.
-- Add the App Store link to `appStoreUrl` in `src/data/site.ts` (this switches on the download buttons).
+- Once the App Store listing is public, set `appStoreLive = true` in `src/data/site.ts`.
 - The phone screens are code-drawn illustrations (`src/components/PhoneMock.astro`), not screenshots.
 - Catalog images in `src/assets/poses/` are recorded for website use (`marketing-website`) in
   `Resources/Catalog/rights-register.json`. Record any image you add there too.
