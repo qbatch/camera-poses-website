@@ -9,11 +9,7 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-Set the domain at build time so canonical URLs and the social image are emitted:
-
-```bash
-SITE_URL=https://your-domain npm run build
-```
+The site is published at https://posenote.lixul.com. Set `SITE_URL` to build for another domain.
 
 ## Before publishing
 
