@@ -1,0 +1,13 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+---
+<MainLayout title={`Get ${site.name}`} description={`Install ${site.name} to open shared shoot plans and pose collections.`}>
+  <PageHeader eyebrow="Install" title={`Get ${site.name}`} narrow>
+    <p>Shared shoot plans and pose collections open in {site.name}.</p>
+    {site.appStoreUrl
+      ? <p><a href={site.appStoreUrl}>Download on the App Store</a></p>
+      : <p>{site.name} is coming soon to the App Store.</p>}
+  </PageHeader>
+</MainLayout>

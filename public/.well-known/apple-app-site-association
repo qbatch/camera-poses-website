@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U7FVRV3QG3.com.qbatch.posenote"],
+        "components": [
+          { "/": "/plan/*" },
+          { "/": "/collection/*" },
+          { "/": "/board/*" },
+          { "/": "/plans" },
+          { "/": "/boards" },
+          { "/": "/collections" },
+          { "/": "/install" },
+          { "/": "/install/*" }
+        ]
+      }
+    ]
+  }
+}
